@@ -1,0 +1,3 @@
+<!--napravi mi početnu html stranicu  na temu lego harry potera pod imenom index.html koristi html5 i nemoj koristiti css i javascrypt.  za banner koristi glavne slike lego harry potter igrica. i dodaj navigacijskutraku s opcijama "Početna", "O igri ", "Galerija" i "Kontakt".
+
+na bazi ove stranice https://work2.eburza.hr/nastava/web/index.html napravi mi početnu  stranicu pod imenom index.html. koristi HTML5 nemoj koristiti css, javascrypt . neka stranica ima banner navigacijsku traku iprikaz dviju lego harry potter igrica također dodaj favicon i podnožje s autorstvom.

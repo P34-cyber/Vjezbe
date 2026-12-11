@@ -1,0 +1,799 @@
+
+/* =========================================
+   LEGO HARRY POTTER COLLECTION
+   Studentski projekt
+   Glavna CSS datoteka
+========================================= */
+
+
+/* =========================================
+   1. CSS VARIJABLE
+========================================= */
+
+:root {
+    --bg: #0b0d19;
+    --surface: #121624;
+    --surface-light: #1a2031;
+    --gold: #e3c181;
+    --text: #f5f0e7;
+    --muted: #b8bdcb;
+    --line: #30364a;
+    --focus: #bba3ff;
+}
+
+
+/* =========================================
+   2. OSNOVNE POSTAVKE
+========================================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 110px;
+}
+
+body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--text);
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+figure {
+    margin: 0;
+}
+
+a {
+    color: var(--gold);
+    text-decoration: none;
+
+    transition:
+        color 0.25s ease,
+        background-color 0.25s ease,
+        border-color 0.25s ease;
+}
+
+a:hover {
+    color: var(--text);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 5px;
+}
+
+h1,
+h2,
+h3 {
+    margin-top: 0;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: normal;
+    line-height: 1.1;
+
+    color: var(--text);
+}
+
+h1 {
+    margin-bottom: 28px;
+    font-size: clamp(2.9rem, 5.6vw, 5.2rem);
+    letter-spacing: -0.035em;
+}
+
+h1 em {
+    color: var(--gold);
+    font-weight: normal;
+}
+
+h2 {
+    margin-bottom: 24px;
+    font-size: clamp(2rem, 3.5vw, 3.2rem);
+}
+
+h3 {
+    margin-bottom: 14px;
+    font-size: clamp(1.35rem, 2vw, 1.8rem);
+}
+
+p {
+    margin-top: 0;
+    color: var(--muted);
+}
+
+ul {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+
+/* =========================================
+   3. POMOĆNE KLASE
+========================================= */
+
+.wrap {
+    width: min(1180px, calc(100% - 64px));
+    margin-inline: auto;
+}
+
+.section {
+    padding-block: 80px;
+}
+
+.eyebrow {
+    margin-bottom: 18px;
+
+    color: var(--gold);
+    font-size: 14px;
+    font-weight: normal;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.lead {
+    max-width: 620px;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 18px;
+    z-index: 2000;
+
+    padding: 12px 20px;
+
+    background-color: var(--gold);
+    color: var(--bg);
+    font-weight: bold;
+}
+
+.skip-link:focus {
+    top: 18px;
+}
+
+
+/* =========================================
+   4. ZAGLAVLJE
+========================================= */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    min-height: 92px;
+
+    background-color: var(--bg);
+    border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+    min-height: 92px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.wordmark {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+
+    color: var(--text);
+    line-height: 1.25;
+}
+
+.wordmark:hover {
+    color: var(--gold);
+}
+
+.wordmark-top {
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 0.08em;
+}
+
+.wordmark-bottom {
+    margin-top: 5px;
+
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+}
+
+.site-header nav {
+    margin-left: auto;
+}
+
+.site-header nav ul {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.site-header nav a {
+    display: inline-block;
+
+    padding-block: 8px;
+
+    color: var(--muted);
+    font-size: 14px;
+
+    border-bottom: 2px solid transparent;
+}
+
+.site-header nav a:hover {
+    color: var(--gold);
+}
+
+.site-header nav a[aria-current="page"] {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+}
+
+.project-label {
+    flex-shrink: 0;
+
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+}
+
+
+/* =========================================
+   5. HERO BANNER
+========================================= */
+
+.hero-banner {
+    width: 100%;
+    max-width: 1440px;
+
+    margin-inline: auto;
+}
+
+.hero-banner figure {
+    width: 100%;
+}
+
+.hero-banner img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    /* Zadržava se cijeli izvorni banner. */
+    object-fit: contain;
+}
+
+
+/* =========================================
+   6. UVODNA SEKCIJA
+========================================= */
+
+.intro {
+    padding-block: 90px 100px;
+}
+
+.intro-copy {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 90px;
+}
+
+.intro-copy .eyebrow {
+    grid-column: 1 / -1;
+    margin-bottom: -65px;
+}
+
+.intro-copy h1 {
+    margin-bottom: 0;
+}
+
+.intro-copy .lead {
+    margin-bottom: 30px;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 28px;
+}
+
+
+/* =========================================
+   7. GUMBI I TEKSTUALNE POVEZNICE
+========================================= */
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 52px;
+    padding: 13px 28px;
+
+    background-color: var(--gold);
+    color: var(--bg);
+
+    border: 1px solid var(--gold);
+    border-radius: 2px;
+
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 0.04em;
+
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.button:hover {
+    background-color: transparent;
+    color: var(--gold);
+    transform: translateY(-2px);
+}
+
+.text-link {
+    display: inline-block;
+
+    color: var(--gold);
+    font-size: 14px;
+    font-weight: bold;
+
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 4px;
+}
+
+.text-link:hover {
+    color: var(--text);
+    border-color: var(--text);
+}
+
+
+/* =========================================
+   8. SEKCIJA O KOLEKCIJI
+========================================= */
+
+.collection {
+    background-color: var(--surface);
+}
+
+.section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 50px;
+
+    margin-bottom: 42px;
+}
+
+.section-heading h2 {
+    max-width: 650px;
+    margin-bottom: 0;
+}
+
+.section-heading .lead {
+    max-width: 480px;
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   9. KARTICE IGARA
+========================================= */
+
+.chapter-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+}
+
+.chapter-card {
+    min-width: 0;
+
+    background-color: var(--surface-light);
+    border: 1px solid var(--line);
+}
+
+.chapter-card figure {
+    overflow: hidden;
+}
+
+.chapter-card img {
+    width: 100%;
+    height: auto;
+
+    transition: transform 0.4s ease;
+}
+
+.chapter-card:hover img {
+    transform: scale(1.025);
+}
+
+.chapter-copy {
+    padding: 30px;
+}
+
+.chapter-copy .eyebrow {
+    margin-bottom: 12px;
+}
+
+.chapter-copy h3 {
+    margin-bottom: 16px;
+}
+
+.chapter-copy p:not(.eyebrow) {
+    margin-bottom: 22px;
+}
+
+
+/* =========================================
+   10. PREGLED GALERIJE
+========================================= */
+
+.scene-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+}
+
+.scene-card {
+    min-width: 0;
+}
+
+.scene-card figure {
+    width: 100%;
+}
+
+.scene-image {
+    width: 100%;
+    height: auto;
+
+    aspect-ratio: 1200 / 678;
+    object-fit: contain;
+}
+
+.scene-card figcaption {
+    padding-top: 22px;
+}
+
+.scene-card figcaption h3 {
+    margin-bottom: 8px;
+}
+
+.scene-card figcaption p {
+    margin-bottom: 0;
+    font-size: 14px;
+}
+
+
+/* =========================================
+   11. ZAVRŠNI POZIV NA KONTAKT
+========================================= */
+
+.callout {
+    padding-block: 90px;
+
+    background:
+        linear-gradient(
+            115deg,
+            #171729 0%,
+            #201d38 55%,
+            #17182b 100%
+        );
+
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+.callout-inner {
+    text-align: center;
+}
+
+.callout-inner h2 {
+    margin-bottom: 20px;
+}
+
+.callout-inner .lead {
+    margin: 0 auto 30px;
+}
+
+
+/* =========================================
+   12. PODNOŽJE
+========================================= */
+
+.site-footer {
+    padding-top: 65px;
+    padding-bottom: 28px;
+
+    background-color: #080a13;
+    border-top: 1px solid var(--line);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 60px;
+
+    padding-bottom: 45px;
+}
+
+.footer-grid h2 {
+    margin-bottom: 14px;
+    font-size: 25px;
+}
+
+.footer-grid h3 {
+    margin-bottom: 18px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+}
+
+.footer-grid p {
+    max-width: 380px;
+}
+
+.footer-grid ul {
+    display: grid;
+    gap: 10px;
+}
+
+.footer-grid li a {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.footer-grid li a:hover {
+    color: var(--gold);
+}
+
+.footer-bottom {
+    padding-top: 25px;
+
+    border-top: 1px solid var(--line);
+}
+
+.footer-bottom p {
+    margin-bottom: 10px;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   13. RESPONSIVE - TABLETI
+   Do 1000px
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .project-label {
+        display: none;
+    }
+
+    .header-inner {
+        gap: 24px;
+    }
+
+    .site-header nav ul {
+        gap: 22px;
+    }
+
+    .intro-copy {
+        gap: 40px;
+    }
+
+    .section-heading {
+        gap: 40px;
+    }
+
+}
+
+
+/* =========================================
+   14. RESPONSIVE - MANJI EKRANI
+   Do 760px
+========================================= */
+
+@media (max-width: 760px) {
+
+    html {
+        scroll-padding-top: 135px;
+    }
+
+    .wrap {
+        width: calc(100% - 36px);
+    }
+
+    .section {
+        padding-block: 48px;
+    }
+
+    /* Zaglavlje prelazi u dva retka. */
+
+    .header-inner {
+        min-height: 0;
+
+        padding-block: 16px;
+
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px 20px;
+    }
+
+    .site-header {
+        min-height: 0;
+    }
+
+    .wordmark {
+        flex-basis: 100%;
+    }
+
+    .site-header nav {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .site-header nav ul {
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .site-header nav a {
+        font-size: 13px;
+    }
+
+    /* Uvod prelazi u jedan stupac. */
+
+    .intro {
+        padding-block: 55px 60px;
+    }
+
+    .intro-copy {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .intro-copy .eyebrow {
+        grid-column: auto;
+        margin-bottom: 0;
+    }
+
+    .intro-copy h1 {
+        margin-bottom: 0;
+    }
+
+    .intro-copy .lead {
+        margin-bottom: 10px;
+    }
+
+    /* Naslov i tekst sekcije slažu se okomito. */
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 18px;
+
+        margin-bottom: 30px;
+    }
+
+    .lead {
+        font-size: 16px;
+    }
+
+    .callout {
+        padding-block: 55px;
+    }
+
+    .footer-grid {
+        gap: 35px;
+    }
+
+}
+
+
+/* =========================================
+   15. RESPONSIVE - MOBITELI
+   Do 560px
+========================================= */
+
+@media (max-width: 560px) {
+
+    .wrap {
+        width: calc(100% - 36px);
+    }
+
+    .site-header nav ul {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        column-gap: 22px;
+        row-gap: 5px;
+    }
+
+    .wordmark-top {
+        font-size: 16px;
+    }
+
+    .wordmark-bottom {
+        font-size: 9px;
+    }
+
+    h1 {
+        font-size: clamp(2.7rem, 12vw, 3.5rem);
+    }
+
+    h2 {
+        font-size: 2rem;
+    }
+
+    .actions {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 22px;
+    }
+
+    .chapter-grid,
+    .scene-grid {
+        grid-template-columns: 1fr;
+        gap: 26px;
+    }
+
+    .chapter-copy {
+        padding: 23px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .footer-bottom {
+        padding-top: 20px;
+    }
+
+}
+
+
+/* =========================================
+   16. PRISTUPAČNOST
+   Smanjeno kretanje
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+
+}
